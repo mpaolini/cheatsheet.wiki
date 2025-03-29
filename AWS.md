@@ -58,4 +58,7 @@ git clone git@github.com:mpaolini/sqlite_mode.git
 
 ## Stop instance
 
-`aws ec2 stop-instances --instance-id $AWS_INSTANCE_ID`
+```
+aws ec2 stop-instances --instance-id $AWS_INSTANCE_ID
+aws ec2 terminate-instances --instance-id $AWS_INSTANCE_ID
+```
