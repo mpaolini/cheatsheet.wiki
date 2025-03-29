@@ -56,6 +56,15 @@ aws ec2-instance-connect open-tunnel --instance-id $AWS_INSTANCE_ID --local-port
    - Or via VSCode https://code.visualstudio.com/docs/remote/ssh
    - without tunnel: `aws ec2-instance-connect ssh --instance-id $AWS_INSTANCE_ID --os-user ec2-user --connection-type eice`
 
+5. tune instance
+
+```
+sudo dd if=/dev/zero of=/swapfile bs=1G count=1
+sudo chmod 0600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+```
+
 
 ## Development
 
