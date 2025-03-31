@@ -36,7 +36,7 @@ Host ec2
 ensure you are logged in with `aws sso login`
 
 ```
-aws ec2 run-instances --key-name mpaolini --image-id ami-0bade3941f267d2b8 --instance-type t3a.micro
+aws ec2 run-instances --key-name mpaolini --image-id ami-0bade3941f267d2b8 --output text --query 'Instances[0].InstanceId' --instance-type t3.micro
 export AWS_INSTANCE_ID=$(aws ec2 describe-instances --output text --filters Name=instance-state-name,Values=running --query 'Reservations[0].Instances[0].InstanceId')
 ```
 
@@ -48,7 +48,11 @@ export AWS_INSTANCE_ID=$(aws ec2 describe-instances --output text --filters Name
 aws ec2-instance-connect open-tunnel --instance-id $AWS_INSTANCE_ID --local-port 8888
 ```
 
-2. remove previous known host `ssh-keygen -R "[localhost]:8888"`
+2. remove previous known host
+
+```
+ssh-keygen -R "[localhost]:8888"
+```
 
 3. upload git config `scp ~/.gitconfig ec2:`
 
