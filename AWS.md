@@ -28,12 +28,14 @@ Host ec2
   User ec2-user
   Port 8888
   ForwardAgent yes
+  ServerAliveInterval 60
 ```
 
 ## Create instance
 
+ensure you are logged in with `aws sso login`
+
 ```
-aws ec2 describe-images --image-ids ami-0bade3941f267d2b8
 aws ec2 run-instances --key-name mpaolini --image-id ami-0bade3941f267d2b8 --instance-type t3a.micro
 export AWS_INSTANCE_ID=$(aws ec2 describe-instances --output text --filters Name=instance-state-name,Values=running --query 'Reservations[0].Instances[0].InstanceId')
 ```
@@ -59,7 +61,7 @@ aws ec2-instance-connect open-tunnel --instance-id $AWS_INSTANCE_ID --local-port
 5. tune instance
 
 ```
-sudo dd if=/dev/zero of=/swapfile bs=1G count=1
+sudo dd if=/dev/zero of=/swapfile bs=1M count=1k
 sudo chmod 0600 /swapfile
 sudo mkswap /swapfile
 sudo swapon /swapfile
@@ -69,7 +71,7 @@ sudo swapon /swapfile
 ## Development
 
 ```
-sudo dnf install git clang perf lldb
+sudo dnf install git binutils clang perf lldb gprofng
 git clone git@github.com:mpaolini/sqlite_mode.git
 ```
 
