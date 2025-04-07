@@ -56,13 +56,20 @@ ssh-keygen -R "[localhost]:8888"
 
 3. upload git config `scp ~/.gitconfig ec2:`
 
-4. connect
+4. add ssh key to ssh agent (you need ssh agent forwarding for this to work)
+
+```
+ssh-add ~/.ssh/id_github
+```
+
+
+5. connect
 
    - `ssh ec2`
    - Or via VSCode https://code.visualstudio.com/docs/remote/ssh
    - without tunnel: `aws ec2-instance-connect ssh --instance-id $AWS_INSTANCE_ID --os-user ec2-user --connection-type eice`
 
-5. tune instance
+6. tune instance
 
 ```
 sudo dd if=/dev/zero of=/swapfile bs=1M count=1k
