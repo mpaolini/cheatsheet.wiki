@@ -85,3 +85,9 @@ git clone git@github.com:mpaolini/sqlite_mode.git
 aws ec2 stop-instances --instance-id $AWS_INSTANCE_ID
 aws ec2 terminate-instances --instance-id $AWS_INSTANCE_ID
 ```
+
+check instances 
+
+```
+aws ec2 describe-instances --query 'Reservations[].Instances[].State'
+```
